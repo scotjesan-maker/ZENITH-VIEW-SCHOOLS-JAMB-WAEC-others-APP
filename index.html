@@ -1,0 +1,602 @@
+================================================================================
+SECTION 1 OF 4: HTML HEAD AND CSS
+================================================================================
+Copy this section first, then continue to Section 2
+================================================================================
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith View Schools JAMB Prep CBT App - Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+        .glass { background: rgba(30, 58, 138, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(251, 191, 36, 0.1); }
+        .glass-strong { background: rgba(30, 41, 59, 0.9); backdrop-filter: blur(12px); border: 1px solid rgba(251, 191, 36, 0.2); }
+        .option-card { transition: all 0.3s ease; }
+        .option-card:hover { transform: translateX(5px); }
+        .option-card.selected { background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); color: white; }
+        .option-card.correct { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; }
+        .option-card.wrong { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white; }
+        .progress-ring { transform: rotate(-90deg); transform-origin: 50% 50%; }
+        .gold-gradient { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .btn-primary { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); border: 1px solid rgba(251, 191, 36, 0.3); }
+        .btn-primary:hover { background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%); }
+        .subject-card { background: linear-gradient(135deg, rgba(30, 58, 138, 0.2) 0%, rgba(30, 41, 59, 0.3) 100%); border: 1px solid rgba(251, 191, 36, 0.1); }
+        .subject-card:hover { transform: translateY(-5px); border-color: rgba(251, 191, 36, 0.4); }
+        .year-card { background: linear-gradient(135deg, rgba(30, 58, 138, 0.3) 0%, rgba(30, 41, 59, 0.4) 100%); border: 1px solid rgba(251, 191, 36, 0.2); }
+        .year-card:hover { background: linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(30, 64, 175, 0.3) 100%); border-color: rgba(251, 191, 36, 0.5); transform: scale(1.05); }
+        @keyframes pulse-red { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } }
+        .timer-warning { animation: pulse-red 1s infinite; }
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .tab-active { background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); color: white; }
+        .tab-inactive { background: rgba(255,255,255,0.05); color: #9ca3af; }
+        .tab-inactive:hover { background: rgba(255,255,255,0.1); color: white; }
+        .payment-option { transition: all 0.3s ease; cursor: pointer; }
+        .payment-option:hover { transform: translateY(-2px); border-color: rgba(251, 191, 36, 0.5); }
+        .payment-option.selected { border-color: #fbbf24; background: rgba(251, 191, 36, 0.1); }
+        .copy-btn { transition: all 0.2s ease; }
+        .copy-btn:hover { transform: scale(1.05); }
+        .copy-btn:active { transform: scale(0.95); }
+        .subscription-badge { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #1e3a8a; }
+        .expired-badge { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+        .question-reservoir { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); }
+        .novel-badge { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
+    </style>
+</head>
+<body class="bg-slate-900 text-white min-h-screen">
+
+    <!-- Background -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-amber-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-strong border-b border-amber-500/20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-800 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-white"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold">Zenith View Schools</span>
+                        <span class="text-xs text-amber-400 block">JAMB Prep CBT App</span>
+                    </div>
+                </div>
+                <div id="user-display" class="hidden flex items-center gap-3">
+                    <div id="subscription-status" class="hidden px-3 py-1 rounded-full text-xs font-bold subscription-badge">
+                        PRO Active
+                    </div>
+                    <div id="expiry-warning" class="hidden px-3 py-1 rounded-full text-xs font-bold expired-badge">
+                        Expires in <span id="days-remaining">0</span> days
+                    </div>
+                    <div class="text-right hidden md:block">
+                        <div id="user-name" class="text-sm font-medium"></div>
+                        <div class="text-xs text-amber-400">Student</div>
+                    </div>
+                    <button onclick="logout()" class="text-gray-400 hover:text-white transition-colors" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20 pb-12 px-4 max-w-7xl mx-auto relative z-10">
+
+        <!-- Auth View -->
+        <div id="auth-view" class="view-section fade-in">
+            <div class="max-w-md mx-auto mt-10">
+                <div class="glass-strong rounded-2xl p-8 border border-amber-500/20">
+                    <div class="text-center mb-8">
+                        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-3xl text-white"></i>
+                        </div>
+                        <h1 class="text-2xl font-bold mb-1">Zenith View Schools</h1>
+                        <p class="text-gray-400 text-sm mb-2">JAMB Prep CBT App - Pro Edition</p>
+                        <div class="flex justify-center gap-2 text-xs">
+                            <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded">6 Months Access</span>
+                            <span class="px-2 py-1 bg-purple-500/20 text-purple-400 rounded">250+ Questions/Subject</span>
+                        </div>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="flex rounded-xl overflow-hidden mb-6 border border-white/10">
+                        <button id="tab-register" onclick="switchTab('register')" class="flex-1 py-3 px-4 text-sm font-bold tab-active transition-all">
+                            <i class="fas fa-user-plus mr-2"></i>Register
+                        </button>
+                        <button id="tab-login" onclick="switchTab('login')" class="flex-1 py-3 px-4 text-sm font-bold tab-inactive transition-all">
+                            <i class="fas fa-sign-in-alt mr-2"></i>Login
+                        </button>
+                    </div>
+
+                    <!-- Register Form -->
+                    <div id="register-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Full Name</label>
+                            <input type="text" id="reg-name" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-amber-400 focus:outline-none text-white" placeholder="Enter your full name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" id="reg-email" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-amber-400 focus:outline-none text-white" placeholder="Enter your email">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Phone Number</label>
+                            <input type="tel" id="reg-phone" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-amber-400 focus:outline-none text-white" placeholder="Enter your phone number">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Password</label>
+                            <input type="password" id="reg-password" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-amber-400 focus:outline-none text-white" placeholder="Create a password">
+                        </div>
+ <response clipped><NOTE>Result is longer than **10000 characters**, will be **truncated**.</NOTE>
+================================================================================
+SECTION 3 OF 4: EXAM VIEW, RESULTS, AND MODALS
+================================================================================
+Copy this section after Section 2
+================================================================================
+
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded bg-green-600"></div>
+                                <span class="text-gray-400">Answered</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded bg-white/10 border border-white/20"></div>
+                                <span class="text-gray-400">Unanswered</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded bg-purple-600"></div>
+                                <span class="text-gray-400">Novel Question</span>
+                            </div>
+                        </div>
+
+                        <button onclick="submitExam()" class="w-full bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl font-bold transition-all hover:scale-105">
+                            <i class="fas fa-check-circle mr-2"></i>Submit Exam
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results View -->
+        <div id="results-view" class="view-section hidden fade-in">
+            <div class="max-w-2xl mx-auto">
+                <div class="glass-strong rounded-2xl p-8 border border-amber-500/20 text-center mb-6">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
+                        <i class="fas fa-trophy text-4xl text-white"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-2">Exam Completed!</h2>
+                    <p class="text-gray-400 mb-6">Here is your performance summary</p>
+
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="bg-white/5 rounded-xl p-4">
+                            <div class="text-3xl font-bold text-green-400" id="result-score">0</div>
+                            <div class="text-xs text-gray-400">Score</div>
+                        </div>
+                        <div class="bg-white/5 rounded-xl p-4">
+                            <div class="text-3xl font-bold text-blue-400" id="result-percentage">0%</div>
+                            <div class="text-xs text-gray-400">Percentage</div>
+                        </div>
+                        <div class="bg-white/5 rounded-xl p-4">
+                            <div class="text-3xl font-bold text-purple-400" id="result-time">0m</div>
+                            <div class="text-xs text-gray-400">Time Used</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 rounded-xl p-4 mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-400">Correct Answers</span>
+                            <span class="text-green-400 font-bold" id="result-correct">0</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-400">Wrong Answers</span>
+                            <span class="text-red-400 font-bold" id="result-wrong">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Unanswered</span>
+                            <span class="text-gray-400 font-bold" id="result-unanswered">0</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 justify-center">
+                        <button onclick="reviewExam()" class="btn-primary px-6 py-3 rounded-xl font-bold">
+                            <i class="fas fa-eye mr-2"></i>Review Answers
+                        </button>
+                        <button onclick="showDashboard()" class="bg-white/10 px-6 py-3 rounded-xl font-bold hover:bg-white/20 transition-all">
+                            <i class="fas fa-home mr-2"></i>Dashboard
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Review Section -->
+                <div id="review-section" class="hidden space-y-4">
+                    <h3 class="text-xl font-bold text-amber-400 mb-4">Answer Review</h3>
+                    <div id="review-questions" class="space-y-4"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upgrade Modal -->
+        <div id="upgrade-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm">
+            <div class="glass-strong rounded-2xl p-8 max-w-md w-full mx-4 border border-amber-500/30 transform scale-100 transition-transform max-h-[90vh] overflow-y-auto">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-amber-500/20 flex items-center justify-center">
+                        <i class="fas fa-crown text-3xl text-amber-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Upgrade to Pro</h3>
+                    <p class="text-gray-400">Unlock 6 months unlimited access</p>
+                </div>
+
+                <div class="space-y-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-green-400"></i>
+                        <span>6 Months Full Access</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-green-400"></i>
+                        <span>250+ Questions Per Subject</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-green-400"></i>
+                        <span>Dynamic Question Rotation</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-green-400"></i>
+                        <span>All Years (2015-2025)</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-green-400"></i>
+                        <span>The Lekki Headmaster Novel Questions</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-green-400"></i>
+                        <span>Detailed Performance Analytics</span>
+                    </div>
+                </div>
+
+                <!-- Plan Selection -->
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div onclick="selectPlan('six_months')" id="plan-six_months" class="payment-option border border-amber-500 rounded-xl p-4 text-center bg-amber-500/10 relative">
+                        <div class="absolute -top-2 left-1/2 transform -translate-x-1/2 bg-amber-500 text-xs px-2 py-1 rounded-full">Recommended</div>
+                        <div class="text-2xl font-bold">₦5,000</div>
+                        <div class="text-xs text-gray-400">6 Months Access</div>
+                    </div>
+                    <div onclick="selectPlan('yearly')" id="plan-yearly" class="payment-option border border-amber-500/30 rounded-xl p-4 text-center relative">
+                        <div class="text-2xl font-bold">₦8,000</div>
+                        <div class="text-xs text-gray-400">1 Year Access</div>
+                    </div>
+                </div>
+
+                <!-- Payment Method Selection -->
+                <div id="payment-method-section" class="mb-6 hidden">
+                    <h4 class="font-bold mb-3 text-amber-400">Select Payment Method</h4>
+                    <div class="space-y-3">
+                        <div onclick="selectPaymentMethod('opay')" id="method-opay" class="payment-option border border-white/20 rounded-xl p-4 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center">
+                                <i class="fas fa-mobile-alt text-2xl text-green-400"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-bold">OPay</div>
+                                <div class="text-xs text-gray-400">Transfer to Account</div>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400"></i>
+                        </div>
+                        <div onclick="selectPaymentMethod('bank')" id="method-bank" class="payment-option border border-white/20 rounded-xl p-4 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                                <i class="fas fa-university text-2xl text-blue-400"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-bold">Bank Transfer</div>
+                                <div class="text-xs text-gray-400">Direct bank transfer</div>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OPay Payment Details -->
+                <div id="opay-detai<response clipped><NOTE>Result is longer than **10000 characters**, will be **truncated**.</NOTE>
+================================================================================
+SECTION 3 OF 4: EXAM VIEW, RESULTS, AND MODALS
+================================================================================
+Copy this section after Section 2
+================================================================================
+
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded bg-green-600"></div>
+                                <span class="text-gray-400">Answered</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded bg-white/10 border border-white/20"></div>
+                                <span class="text-gray-400">Unanswered</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded bg-purple-600"></div>
+                                <span class="text-gray-400">Novel Question</span>
+                            </div>
+                        </div>
+
+                        <button onclick="submitExam()" class="w-full bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl font-bold transition-all hover:scale-105">
+                            <i class="fas fa-check-circle mr-2"></i>Submit Exam
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results View -->
+        <div id="results-view" class="view-section hidden fade-in">
+            <div class="max-w-2xl mx-auto">
+                <div class="glass-strong rounded-2xl p-8 border border-amber-500/20 text-center mb-6">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
+                        <i class="fas fa-trophy text-4xl text-white"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-2">Exam Completed!</h2>
+                    <p class="text-gray-400 mb-6">Here is your performance summary</p>
+
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="bg-white/5 rounded-xl p-4">
+                            <div class="text-3xl font-bold text-green-400" id="result-score">0</div>
+                            <div class="text-xs text-gray-400">Score</div>
+                        </div>
+                        <div class="bg-white/5 rounded-xl p-4">
+                            <div class="text-3xl font-bold text-blue-400" id="result-percentage">0%</div>
+                            <div class="text-xs text-gray-400">Percentage</div>
+                        </div>
+                        <div class="bg-white/5 rounded-xl p-4">
+                            <div class="text-3xl font-bold text-purple-400" id="result-time">0m</div>
+                            <div class="text-xs text-gray-400">Time Used</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 rounded-xl p-4 mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-400">Correct Answers</span>
+                            <span class="text-green-400 font-bold" id="result-correct">0</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-400">Wrong Answers</span>
+                            <span class="text-red-400 font-bold" id="result-wrong">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Unanswered</span>
+                            <span class="text-gray-400 font-bold" id="result-unanswered">0</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 justify-center">
+                        <button onclick="reviewExam()" class="btn-primary px-6 py-3 rounded-xl font-bold">
+                            <i class="fas fa-eye mr-2"></i>Review Answers
+                        </button>
+                        <button onclick="showDashboard()" class="bg-white/10 px-6 py-3 rounded-xl font-bold hover:bg-white/20 transition-all">
+                            <i class="fas fa-home mr-2"></i>Dashboard
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Review Section -->
+                <div id="review-section" class="hidden space-y-4">
+                    <h3 class="text-xl font-bold text-amber-400 mb-4">Answer Review</h3>
+                    <div id="review-questions" class="space-y-4"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upgrade Modal -->
+        <div id="upgrade-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm">
+            <div class="glass-strong rounded-2xl p-8 max-w-md w-full mx-4 border border-amber-500/30 transform scale-100 transition-transform max-h-[90vh] overflow-y-auto">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-amber-500/20 flex items-center justify-center">
+                        <i class="fas fa-crown text-3xl text-amber-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Upgrade to Pro</h3>
+                    <p class="text-gray-400">Unlock 6 months unlimited access</p>
+                </div>
+
+                <div class="space-y-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-green-400"></i>
+                        <span>6 Months Full Access</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-green-400"></i>
+                        <span>250+ Questions Per Subject</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-green-400"></i>
+                        <span>Dynamic Question Rotation</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-green-400"></i>
+                        <span>All Years (2015-2025)</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-green-400"></i>
+                        <span>The Lekki Headmaster Novel Questions</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-green-400"></i>
+                        <span>Detailed Performance Analytics</span>
+                    </div>
+                </div>
+
+                <!-- Plan Selection -->
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div onclick="selectPlan('six_months')" id="plan-six_months" class="payment-option border border-amber-500 rounded-xl p-4 text-center bg-amber-500/10 relative">
+                        <div class="absolute -top-2 left-1/2 transform -translate-x-1/2 bg-amber-500 text-xs px-2 py-1 rounded-full">Recommended</div>
+                        <div class="text-2xl font-bold">₦5,000</div>
+                        <div class="text-xs text-gray-400">6 Months Access</div>
+                    </div>
+                    <div onclick="selectPlan('yearly')" id="plan-yearly" class="payment-option border border-amber-500/30 rounded-xl p-4 text-center relative">
+                        <div class="text-2xl font-bold">₦8,000</div>
+                        <div class="text-xs text-gray-400">1 Year Access</div>
+                    </div>
+                </div>
+
+                <!-- Payment Method Selection -->
+                <div id="payment-method-section" class="mb-6 hidden">
+                    <h4 class="font-bold mb-3 text-amber-400">Select Payment Method</h4>
+                    <div class="space-y-3">
+                        <div onclick="selectPaymentMethod('opay')" id="method-opay" class="payment-option border border-white/20 rounded-xl p-4 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center">
+                                <i class="fas fa-mobile-alt text-2xl text-green-400"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-bold">OPay</div>
+                                <div class="text-xs text-gray-400">Transfer to Account</div>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400"></i>
+                        </div>
+                        <div onclick="selectPaymentMethod('bank')" id="method-bank" class="payment-option border border-white/20 rounded-xl p-4 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                                <i class="fas fa-university text-2xl text-blue-400"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-bold">Bank Transfer</div>
+                                <div class="text-xs text-gray-400">Direct bank transfer</div>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OPay Payment Details -->
+                <div id="opay-detai<response clipped><NOTE>Result is longer than **10000 characters**, will*.</NOTE>
+================================================================================
+SECTION 4 OF 4: JAVASCRIPT CODE
+================================================================================
+Copy this section last (after Section 3)
+================================================================================
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Transaction Reference/ID</label>
+                        <input type="text" id="transaction-id" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-amber-400 focus:outline-none text-white" placeholder="Enter transaction reference">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Amount Paid</label>
+                        <input type="text" id="amount-paid" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-amber-400 focus:outline-none text-white" placeholder="e.g. 5000" readonly>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Date of Payment</label>
+                        <input type="date" id="payment-date" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-amber-400 focus:outline-none text-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Additional Notes (Optional)</label>
+                        <textarea id="payment-notes" rows="2" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-amber-400 focus:outline-none text-white resize-none" placeholder="Any additional information..."></textarea>
+                    </div>
+                </div>
+
+                <div class="flex gap-3">
+                    <button onclick="closeVerification()" class="flex-1 bg-white/10 py-3 rounded-xl font-bold hover:bg-white/20 transition-all">
+                        Back
+                    </button>
+                    <button onclick="submitVerification()" class="flex-1 bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl font-bold transition-all">
+                        Submit
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm">
+            <div class="glass-strong rounded-2xl p-8 max-w-sm w-full mx-4 border border-green-500/30 text-center">
+                <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <i class="fas fa-check-circle text-4xl text-green-400"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2 text-green-400">Payment Submitted!</h3>
+                <p class="text-gray-400 text-sm mb-6">Your payment is being verified. You will receive 6 months access within 24 hours via email/SMS.</p>
+                <button onclick="closeSuccess()" class="w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl font-bold transition-all">
+                    Done
+                </button>
+            </div>
+        </div>
+
+        <!-- Access Denied Modal -->
+        <div id="access-denied-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm">
+            <div class="glass-strong rounded-2xl p-8 max-w-md w-full mx-4 border border-red-500/30 text-center">
+                <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-red-500/20 flex items-center justify-center">
+                    <i class="fas fa-lock text-4xl text-red-400"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2 text-red-400">Access Expired</h3>
+                <p class="text-gray-400 text-sm mb-6">Your 6-month subscription has expired. Please upgrade to continue accessing the full question bank.</p>
+                <div class="space-y-3">
+                    <button onclick="closeAccessDenied(); showUpgrade();" class="w-full bg-amber-500 hover:bg-amber-600 text-white py-3 rounded-xl font-bold transition-all">
+                        <i class="fas fa-crown mr-2"></i>Upgrade Now
+                    </button>
+                    <button onclick="closeAccessDenied()" class="w-full bg-white/10 py-3 rounded-xl font-bold hover:bg-white/20 transition-all">
+                        Back to Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+
+
+// ==========================================
+// ZENITH VIEW SCHOOLS JAMB PREP APP - PRO EDITION
+// Complete Upgrade with 6-Month Subscription, 250+ Questions/Subject
+// Dynamic Question System & The Lekki Headmaster Integration
+// ==========================================
+
+// App State
+let currentUser = null;
+let currentExam = null;
+let currentQuestion = 0;
+let timer = null;
+let timeRemaining = 3600;
+let userAnswers = {};
+let examStartTime = null;
+let selectedPlan = 'six_months';
+let selectedPaymentMethod = null;
+
+// ==========================================
+// COMPREHENSIVE QUESTION DATABASE (250+ per subject)
+// ==========================
+
+...[JavaScript continues - copy all remaining lines]...
+    <script>
+        // 1. QUESTION DATABASE (Copy from my earlier message)
+        const questionDB = { ... };
+        
+        // 2. APP STATE VARIABLES
+        let currentUser = null;
+        let currentExam = null;
+        // ... etc
+        
+        // 3. SUBSCRIPTION FUNCTIONS
+        function checkSubscription() { ... }
+        function updateSubscriptionUI() { ... }
+        
+        // 4. DYNAMIC QUESTION FUNCTIONS  
+        function getDynamicQuestions(subject, year) { ... }
+        
+        // 5. AUTH FUNCTIONS
+        function registerStudent() { ... }
+        function performLogin() { ... }
+        
+        // 6. EXAM FUNCTIONS
+        function startExam(subject) { ... }
+        function submitExam() { ... }
+        
+        // 7. PAYMENT FUNCTIONS
+        function showUpgrade() { ... }
+        function submitVerification() { ... }
+        
+        // 8. EVENT LISTENERS
+        document.addEventListener('DOMContentLoaded', () => { ... });
+    </script>
+</body>
+</html>
